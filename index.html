@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan — Big Smoke &amp; Ennesa Dickson</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Luxury Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked antialiased selection:bg-[#d4af37]/30 selection:text-[#f7e39c]">
+
+  <!-- Gold Particle & Confetti Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- 1. Interactive 3D Envelope Opening -->
+  <div id="envelope-overlay">
+    <div class="text-center mb-6 px-3">
+      <p class="font-cinzel text-[11px] tracking-[0.34em] uppercase text-[#d4af37] mb-2">
+        The Royal Wedding Invitation
+      </p>
+      <h2 class="font-serif-luxury italic text-3xl sm:text-4xl text-[#f7e39c]">
+        Big Smoke &amp; Ennesa Dickson
+      </h2>
+      <p class="text-xs text-[#c7beab] mt-1">
+        28 Desember 2026 &bull; 20.00 WIB &bull; Lapangan Golf
+      </p>
+    </div>
+
+    <div class="envelope-stage">
+      <div id="envelope-box" class="envelope-box" onclick="openEnvelope()">
+        <div class="envelope-card">
+          <p class="text-[10px] font-cinzel tracking-[0.28em] uppercase text-[#d4af37]">Undangan Spesial</p>
+          <p class="font-serif-luxury italic text-2xl sm:text-3xl text-gold-gradient mt-1">Big Smoke &amp; Ennesa</p>
+          <div class="w-16 gold-divider my-2"></div>
+          <p class="font-cinzel text-xs tracking-[0.22em] text-[#f5f2eb]">28 DESEMBER 2026</p>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" aria-label="Buka Undangan Segel B&E">
+        <span class="font-cinzel font-extrabold text-xl tracking-wider text-[#141007]">B&amp;E</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corner Botanical Gold & Ivory Floral Frames -->
+  <svg class="fixed top-0 left-0 w-36 sm:w-52 h-36 sm:h-52 z-20 pointer-events-none floral-sway opacity-85" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+    <path d="M8 8 C85 10, 145 55, 185 130" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M8 8 C12 95, 58 152, 132 192" stroke="#f3d778" stroke-width="1.2" stroke-linecap="round" />
+    <circle cx="52" cy="48" r="18" fill="#17140e" stroke="#f3d778" stroke-width="1.4" />
+    <circle cx="52" cy="48" r="8" fill="#f5efe2" stroke="#d4af37" stroke-width="1" />
+    <ellipse cx="105" cy="34" rx="16" ry="7" transform="rotate(-18 105 34)" fill="#d4af37" fill-opacity="0.35" stroke="#f3d778" />
+    <ellipse cx="34" cy="108" rx="16" ry="7" transform="rotate(72 34 108)" fill="#f5efe2" fill-opacity="0.28" stroke="#d4af37" />
+    <circle cx="148" cy="76" r="6" fill="#fff0b8" />
+    <circle cx="80" cy="154" r="5" fill="#d4af37" />
+  </svg>
+  <svg class="fixed top-0 right-0 w-36 sm:w-52 h-36 sm:h-52 z-20 pointer-events-none floral-sway opacity-85 -scale-x-100" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+    <path d="M8 8 C85 10, 145 55, 185 130" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M8 8 C12 95, 58 152, 132 192" stroke="#f3d778" stroke-width="1.2" stroke-linecap="round" />
+    <circle cx="52" cy="48" r="18" fill="#17140e" stroke="#f3d778" stroke-width="1.4" />
+    <circle cx="52" cy="48" r="8" fill="#f5efe2" stroke="#d4af37" stroke-width="1" />
+    <ellipse cx="105" cy="34" rx="16" ry="7" transform="rotate(-18 105 34)" fill="#d4af37" fill-opacity="0.35" stroke="#f3d778" />
+    <circle cx="148" cy="76" r="6" fill="#fff0b8" />
+  </svg>
+
+  <div class="mt-8 text-center">
+      <button type="button" onclick="openEnvelope()" class="btn-gold px-8 py-3.5 rounded-full text-xs tracking-[0.22em] uppercase">
+        Buka Undangan
+      </button>
+      <p class="text-[11px] text-[#b6ad9a] mt-3">
+        Klik segel <span class="text-[#f3d778] font-semibold">B&amp;E</span> untuk membuka &amp; memutar lagu pernikahan
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating Music Play/Pause Button -->
+  <button id="music-btn" type="button" class="music-btn" onclick="toggleMusic()" aria-label="Putar atau Jeda Lagu Pernikahan" title="Musik Pernikahan">
+    <svg id="music-icon-play" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M8 5v14l11-7z" />
+    </svg>
+    <svg id="music-icon-pause" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+    </svg>
+  </button>
+
+  <!-- Main Content -->
+  <main class="relative z-10 pb-24 overflow-x-clip">
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 py-16 text-center relative overflow-x-clip">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 25%, rgba(212,175,55,0.16), transparent 60%);"></div>
+
+      <!-- Rotating Royal Halo / Mandala Behind Couple Frame -->
+      <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,580px)] aspect-square pointer-events-none opacity-25" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <g class="royal-halo" style="transform-origin: 200px 200px;">
+          <circle cx="200" cy="200" r="178" stroke="#d4af37" stroke-width="1" stroke-dasharray="6 8" />
+          <circle cx="200" cy="200" r="152" stroke="#f3d778" stroke-width="0.8" />
+          <path d="M200 18 L214 54 L200 72 L186 54 Z M200 382 L214 346 L200 328 L186 346 Z M18 200 L54 186 L72 200 L54 214 Z M382 200 L346 186 L328 200 L346 214 Z" fill="#d4af37" fill-opacity="0.35" stroke="#f3d778" />
+        </g>
+        <g class="royal-halo-reverse" style="transform-origin: 200px 200px;">
+          <circle cx="200" cy="200" r="126" stroke="#f5efe2" stroke-opacity="0.35" stroke-width="0.8" stroke-dasharray="3 10" />
+        </g>
+      </svg>
+
+      <div class="relative z-10 max-w-4xl mx-auto w-full">
+        <p class="font-cinzel text-xs tracking-[0.3em] uppercase text-[#d4af37] mb-3 font-tracking-breathe">
+          Luxury Elegant Gold Edition
+        </p>
+        <h1 class="font-serif-luxury italic text-4xl sm:text-6xl lg:text-7xl text-gold-gradient font-kinetic-float leading-tight">
+          Big Smoke &amp; Ennesa Dickson
+        </h1>
+        <p class="font-cinzel text-xs sm:text-sm tracking-[0.2em] uppercase text-[#e6dfd1] mt-3 mb-8 kinetic-underline">
+          Senin, 28 Desember 2026 &bull; 20.00 WIB &bull; Lapangan Golf
+        </p>
+
+        <!-- Framed Couple Portrait (Responsive HP vs PC Aspect Ratio) -->
+        <div class="mx-auto w-full max-w-[300px] sm:max-w-[460px] lg:max-w-[540px] p-2 rounded-t-[160px] sm:rounded-t-[120px] rounded-b-3xl bg-gradient-to-b from-[#f3d778]/75 via-[#7c5c0c]/40 to-[#d4af37]/75 shadow-[0_24px_65px_rgba(0,0,0,0.85)] mb-9 shimmer-ribbon tilt-card">
+          <div class="overflow-hidden rounded-t-[152px] sm:rounded-t-[112px] rounded-b-2xl bg-[#111115] aspect-[3/4] sm:aspect-[4/5]">
+            <img
+              data-slot="0"
+              src="foto1.png"
+              onerror="this.src='https://placehold.co/960x600/111115/d4af37?text=Big+Smoke+%26+Ennesa'"
+              alt="Big Smoke dan Ennesa Dickson di bawah langit berbintang"
+              class="w-full h-full object-cover object-[50%_72%] ken-burns"
+            />
+          </div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+          <div class="royal-card rounded-2xl p-3 sm:p-4 shimmer-ribbon">
+            <span id="cd-days" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient block">00</span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#c7beab]">Hari</span>
+          </div>
+          <div class="royal-card rounded-2xl p-3 sm:p-4 shimmer-ribbon">
+            <span id="cd-hours" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient block">00</span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#c7beab]">Jam</span>
+          </div>
+          <div class="royal-card rounded-2xl p-3 sm:p-4 shimmer-ribbon">
+            <span id="cd-minutes" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient block">00</span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#c7beab]">Menit</span>
+          </div>
+          <div class="royal-card rounded-2xl p-3 sm:p-4 shimmer-ribbon">
+            <span id="cd-seconds" class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-gradient block">00</span>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-[#c7beab]">Detik</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Couple Section -->
+    <section class="px-4 py-16 overflow-x-clip">
+      <div class="max-w-4xl mx-auto">
+        <div class="royal-card rounded-3xl p-7 sm:p-10 text-center mb-10 reveal reveal-bloom shimmer-ribbon">
+          <span class="font-cinzel text-lg tracking-[0.28em] text-[#d4af37] font-tracking-breathe inline-block">B &amp; E</span>
+          <svg class="w-56 max-w-full h-8 mx-auto my-2 vine-draw" viewBox="0 0 240 32" fill="none" aria-hidden="true">
+            <path d="M8 16 Q60 4 120 16 T232 16" stroke="#d4af37" stroke-width="1.3" />
+            <circle cx="120" cy="16" r="5" fill="#f3d778" />
+            <circle cx="64" cy="12" r="3" fill="#f5efe2" />
+            <circle cx="176" cy="20" r="3" fill="#f5efe2" />
+          </svg>
+          <p class="font-serif-luxury italic text-lg sm:text-2xl text-[#f5f2eb] leading-relaxed font-kinetic-float">
+            &ldquo;Dengan memohon restu dan rahmat-Nya, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam perayaan cinta abadi kami.&rdquo;
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <div class="royal-card rounded-3xl p-7 text-center reveal reveal-left tilt-card">
+            <div class="w-36 h-36 mx-auto rounded-full p-1 bg-gradient-to-tr from-[#6e5008] via-[#f7e39c] to-[#d4af37] mb-5">
+              <img
+                data-slot="3"
+                src="foto4.png"
+                onerror="this.src='https://placehold.co/400x400/111115/d4af37?text=Big+Smoke'"
+                alt="Big Smoke"
+                class="w-full h-full rounded-full object-cover object-top"
+              />
+            </div>
+            <p class="font-cinzel text-[10px] tracking-[0.26em] uppercase text-[#d4af37]">Mempelai Pria</p>
+            <h3 class="font-serif-luxury italic text-3xl text-gold-gradient kinetic-underline mt-1 mb-2">Big Smoke</h3>
+            <p class="text-xs sm:text-sm text-[#c7beab]">
+              Sosok penuh wibawa dan ketulusan yang menambatkan hati pada perjalanan seumur hidup.
+            </p>
+          </div>
+
+          <div class="royal-card rounded-3xl p-7 text-center reveal reveal-right tilt-card">
+            <div class="w-36 h-36 mx-auto rounded-full p-1 bg-gradient-to-tr from-[#d4af37] via-[#f7e39c] to-[#6e5008] mb-5">
+              <img
+                data-slot="1"
+                src="foto2.png"
+                onerror="this.src='https://placehold.co/400x400/111115/d4af37?text=Ennesa+Dickson'"
+                alt="Ennesa Dickson"
+                class="w-full h-full rounded-full object-cover object-top"
+              />
+            </div>
+            <p class="font-cinzel text-[10px] tracking-[0.26em] uppercase text-[#d4af37]">Mempelai Wanita</p>
+            <h3 class="font-serif-luxury italic text-3xl text-gold-gradient kinetic-underline mt-1 mb-2">Ennesa Dickson</h3>
+            <p class="text-xs sm:text-sm text-[#c7beab]">
+              Keanggunan yang menenangkan dan menjadi cahaya hangat di setiap langkah kebersamaan kami.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Romantic Quotes Showcase -->
+    <section class="px-4 py-14 overflow-x-clip">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-6 reveal reveal-zoom">
+          <p class="font-cinzel text-[11px] tracking-[0.3em] uppercase text-[#d4af37]">Bisikan Cinta</p>
+          <h2 class="font-serif-luxury italic text-3xl sm:text-5xl text-gold-gradient font-kinetic-float mt-1">
+            Kutipan Romantis
+          </h2>
+        </div>
+
+        <div class="royal-card rounded-3xl p-7 sm:p-10 text-center reveal reveal-bloom shimmer-ribbon">
+          <div id="quote-stage" class="quote-swap min-h-[118px] flex flex-col items-center justify-center">
+            <p id="quote-text" class="font-serif-luxury italic text-xl sm:text-3xl text-[#f7e39c] leading-relaxed">
+              &ldquo;Di antara jutaan bintang malam, matamu adalah langit tempatku selalu pulang.&rdquo;
+            </p>
+            <p id="quote-author" class="font-cinzel text-xs tracking-[0.24em] uppercase text-[#d4af37] mt-4">
+              &mdash; Big Smoke untuk Ennesa
+            </p>
+          </div>
+
+          <div class="mt-6 flex items-center justify-center gap-3">
+            <button type="button" onclick="prevQuote()" class="btn-outline-gold px-4 py-2 rounded-full text-xs tracking-wider uppercase">
+              Sebelumnya
+            </button>
+            <span id="quote-indicator" class="font-cinzel text-xs text-[#c7beab] px-2">1 / 4</span>
+            <button type="button" onclick="nextQuote()" class="btn-gold px-4 py-2 rounded-full text-xs tracking-wider uppercase">
+              Berikutnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details Section -->
+    <section class="px-4 py-16 overflow-x-clip">
+        <div class="text-center mb-8 reveal reveal-zoom">
+          <p class="font-cinzel text-[11px] tracking-[0.3em] uppercase text-[#d4af37]">Galeri Kenangan</p>
+          <h2 class="font-serif-luxury italic text-4xl sm:text-5xl text-gold-gradient mt-1">Momen Bersama</h2>
+          <div class="mt-4">
+            <label for="photo-picker" class="btn-outline-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs tracking-wider uppercase cursor-pointer">
+              <span>Pilih / Ganti Foto Lokal (Maks. 4)</span>
+            </label>
+            <input id="photo-picker" type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="royal-card rounded-2xl overflow-hidden cursor-pointer reveal reveal-left tilt-card" style="transition-delay: 0.05s;" onclick="openLightbox(0, 'Malam berbintang romantis')">
+            <div class="aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
+              <img data-slot="0" src="foto1.png" onerror="this.src='https://placehold.co/600x800/111115/d4af37?text=Foto+1'" alt="Malam berbintang romantis" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="p-3 text-center font-serif-luxury text-base text-[#f5f2eb]">Malam berbintang romantis</p>
+          </div>
+
+          <div class="royal-card rounded-2xl overflow-hidden cursor-pointer reveal reveal-zoom tilt-card" style="transition-delay: 0.14s;" onclick="openLightbox(1, 'Sunset pantai hangat')">
+            <div class="aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
+              <img data-slot="1" src="foto2.png" onerror="this.src='https://placehold.co/600x800/111115/d4af37?text=Foto+2'" alt="Sunset pantai hangat" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="p-3 text-center font-serif-luxury text-base text-[#f5f2eb]">Sunset pantai hangat</p>
+          </div>
+
+          <div class="royal-card rounded-2xl overflow-hidden cursor-pointer reveal reveal-zoom tilt-card" style="transition-delay: 0.22s;" onclick="openLightbox(2, 'Santai di balkon tepi pantai')">
+            <div class="aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
+              <img data-slot="2" src="foto3.png" onerror="this.src='https://placehold.co/600x800/111115/d4af37?text=Foto+3'" alt="Santai di balkon tepi pantai" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="p-3 text-center font-serif-luxury text-base text-[#f5f2eb]">Santai di balkon tepi pantai</p>
+          </div>
+
+          <div class="royal-card rounded-2xl overflow-hidden cursor-pointer reveal reveal-right tilt-card" style="transition-delay: 0.3s;" onclick="openLightbox(3, 'Berpelukan saat senja')">
+            <div class="aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
+              <img data-slot="3" src="foto4.png" onerror="this.src='https://placehold.co/600x800/111115/d4af37?text=Foto+4'" alt="Berpelukan saat senja" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="p-3 text-center font-serif-luxury text-base text-[#f5f2eb]">Berpelukan saat senja</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP & Guestbook Section -->
+    <section class="px-4 py-16">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8 reveal">
+          <p class="font-cinzel text-[11px] tracking-[0.3em] uppercase text-[#d4af37]">Buku Tamu</p>
+          <h2 class="font-serif-luxury italic text-4xl sm:text-5xl text-gold-gradient mt-1">RSVP &amp; Ucapan Doa</h2>
+        </div>
+
+        <form id="rsvp-form" class="royal-card rounded-3xl p-6 sm:p-9 space-y-4 reveal">
+          <input id="rsvp-name" type="text" required placeholder="Nama Lengkap Anda" class="w-full rounded-xl bg-[#09090c] border border-[#d4af37]/40 px-4 py-3 text-sm text-[#f5f2eb] focus:outline-none focus:border-[#f3d778]" />
+          <select id="rsvp-status" class="w-full rounded-xl bg-[#09090c] border border-[#d4af37]/40 px-4 py-3 text-sm text-[#f5f2eb] focus:outline-none focus:border-[#f3d778]">
+            <option value="Hadir">Ya, Saya Akan Hadir</option>
+            <option value="Tidak Hadir">Maaf, Berhalangan Hadir</option>
+          </select>
+          <textarea id="rsvp-message" rows="3" required placeholder="Tulis doa dan ucapan terbaik untuk Big Smoke & Ennesa..." class="w-full rounded-xl bg-[#09090c] border border-[#d4af37]/40 px-4 py-3 text-sm text-[#f5f2eb] focus:outline-none focus:border-[#f3d778] resize-none"></textarea>
+          <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-xs tracking-[0.22em] uppercase">
+            Kirim Konfirmasi &amp; Ucapan
+          </button>
+          <p id="rsvp-status-msg" class="text-center text-xs text-[#f3d778] h-4"></p>
+        </form>
+
+        <div id="guestbook-list" class="mt-7 space-y-3.5 reveal">
+          <div class="royal-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <h4 class="font-serif-luxury text-lg font-semibold text-[#f5f2eb]">Keluarga Besar Dickson</h4>
+              <span class="text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 text-[#f3d778] border border-[#d4af37]/40">Hadir</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#c7beab]">Selamat menempuh hidup baru Big Smoke &amp; Ennesa Dickson. Semoga selalu diberkahi cinta dan kebahagiaan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/92 backdrop-blur-md p-4" onclick="closeLightbox(event)">
+    <button type="button" onclick="closeLightbox()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#151419] border border-[#d4af37]/60 text-[#f3d778] text-lg font-bold" aria-label="Tutup Lightbox">&times;</button>
+    <div class="max-w-3xl max-h-[90vh] flex flex-col items-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto rounded-2xl border-2 border-[#d4af37]/65 object-contain" />
+      <p id="lightbox-caption" class="font-serif-luxury italic text-lg text-[#f3d778] mt-3 text-center"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
